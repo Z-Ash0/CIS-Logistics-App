@@ -1,0 +1,21 @@
+default_platform(:android)
+
+platform :android do
+  desc "Build a signed release APK and send it to Firebase App Distribution testers"
+  lane :distribute do
+    # `sh` runs inside android/fastlane, so step up to the Flutter project root.
+    build_number = ENV["GITHUB_RUN_NUMBER"]
+    build_args = build_number ? " --build-number=#{build_number}" : ""
+    sh("cd ../.. && flutter build apk --release#{build_args}")
+
+    # Actions run from android/, so the APK path is relative to it.
+    firebase_app_distribution(
+      app: ENV.fetch("FIREBASE_APP_ID"),
+      service_credentials_file: ENV.fetch("FIREBASE_CREDENTIALS_FILE"),
+      groups: "testers",
+      android_artifact_type: "APK",
+      android_artifact_path: "../build/app/outputs/flutter-apk/app-release.apk",
+      release_notes: last_git_commit[:message]
+    )
+  end
+end
