@@ -50,7 +50,7 @@ class ForgetPasswordBlocConsumer extends StatelessWidget {
             onPressed: () {
               if ((_forgetPasswordFormKey.currentState?.validate() ?? false) &&
                   !state.maybeWhen(loading: () => true, orElse: () => false)) {
-                context.read<AuthCubit>().emitForgetPasswordStates(
+                BlocProvider.of<AuthCubit>(context).emitForgetPasswordStates(
                   role: _selectedRole,
                   email: _emailController.text,
                 );

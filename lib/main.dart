@@ -29,7 +29,7 @@ class CISLogistics extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
+    return BlocProvider<ThemeCubit>(
       create: (_) => getIt<ThemeCubit>(),
       child: BlocBuilder<ThemeCubit, ThemeMode>(
         builder: (_, newTheme) => MaterialApp(

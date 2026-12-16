@@ -26,7 +26,7 @@ class AppRoutes {
       //* Authentication Routes
       case Routes.signInScreen:
         return MaterialPageRoute(
-          builder: (_) => BlocProvider(
+          builder: (_) => BlocProvider<AuthCubit>(
             create: (context) => getIt<AuthCubit>(),
             child: const SignInView(),
           ),
@@ -34,16 +34,18 @@ class AppRoutes {
 
       case Routes.forgotPasswordScreen:
         return MaterialPageRoute(
-          builder: (_) => BlocProvider(
-            create: (context) => getIt<AuthCubit>(),
-            child: const ForgetPasswordView(),
-          ),
+          builder: (_) =>
+              BlocProvider<AuthCubit>(
+                    create: (context) => getIt<AuthCubit>(),
+                    child: const ForgetPasswordView(),
+                  )
+                  as Widget,
         );
 
       case Routes.confirmationCodeScreen:
         final String email = settings.arguments as String? ?? '';
         return MaterialPageRoute(
-          builder: (_) => BlocProvider(
+          builder: (_) => BlocProvider<AuthCubit>(
             create: (context) => getIt<AuthCubit>(),
             child: ConfirmationCodeView(email: email),
           ),
@@ -71,7 +73,7 @@ class AppRoutes {
         final initialIndex = args?['initialIndex'] as int? ?? 0;
         final showLoginSuccess = args?['showLoginSuccess'] as bool? ?? false;
         return MaterialPageRoute(
-          builder: (_) => BlocProvider(
+          builder: (_) => BlocProvider<UserCubit>(
             create: (context) => getIt<UserCubit>()..loadUserData(),
             child: MainPageView(
               initialIndex: initialIndex,
@@ -91,7 +93,7 @@ class AppRoutes {
       //* User Profile
       case Routes.userProfileScreen:
         return MaterialPageRoute(
-          builder: (_) => BlocProvider.value(
+          builder: (_) => BlocProvider<UserCubit>.value(
             value: getIt<UserCubit>(),
             child: const UserProfileView(),
           ),

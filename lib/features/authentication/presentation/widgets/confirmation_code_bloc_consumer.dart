@@ -38,10 +38,9 @@ class ConfirmationCodeBlocConsumer extends StatelessWidget {
           child: CustomButton(
             onPressed: () {
               if (validateOtp()) {
-                context.read<AuthCubit>().emitVerifyOtpStates(
-                  email: email,
-                  otp: getOtpCode(),
-                );
+                BlocProvider.of<AuthCubit>(
+                  context,
+                ).emitVerifyOtpStates(email: email, otp: getOtpCode());
               }
             },
             text: AppStrings.verify,
