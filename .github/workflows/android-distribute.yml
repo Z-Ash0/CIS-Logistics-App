@@ -40,6 +40,14 @@ jobs:
       - name: Accept Android SDK licenses so Gradle can download the NDK
         run: (yes || true) | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
 
+      - name: Recreate gitignored .env and api_constants.dart from secrets
+        env:
+          DOT_ENV: ${{ secrets.DOT_ENV }}
+          API_CONSTANTS_DART: ${{ secrets.API_CONSTANTS_DART }}
+        run: |
+          printf '%s\n' "$DOT_ENV" > .env
+          printf '%s\n' "$API_CONSTANTS_DART" > lib/core/newtorking/api_constants.dart
+
       - name: Recreate upload keystore, key.properties and Firebase key from secrets
         working-directory: android
         env:
