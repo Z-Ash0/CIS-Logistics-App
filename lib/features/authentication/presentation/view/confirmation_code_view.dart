@@ -128,30 +128,32 @@ class _ConfirmationCodeViewState extends State<ConfirmationCodeView> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
-          child: Column(
-            children: [
-              _buildBackButton(),
-              Padding(
-                padding: EdgeInsets.symmetric(
-                  vertical: context.screenHeight * 0.07,
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                _buildBackButton(),
+                Padding(
+                  padding: EdgeInsets.symmetric(
+                    vertical: context.screenHeight * 0.07,
+                  ),
+                  child: ConfirmationCodeHeader(),
                 ),
-                child: ConfirmationCodeHeader(),
-              ),
-              OtpTextBoxes(
-                controllers: _controllers,
-                focusNodes: _focusNodes,
-                onChanged: _onCodeChanged,
-                onKeyPressed: _onKeyPressed,
-                hasError: _hasError,
-                errorMessage: _errorMessage,
-              ),
-              verticalSpaceScreen(context, 0.05),
-              ConfirmationCodeBlocConsumer(
-                getOtpCode: _getCompleteOtp,
-                validateOtp: _validateOtp,
-                email: widget.email,
-              ),
-            ],
+                OtpTextBoxes(
+                  controllers: _controllers,
+                  focusNodes: _focusNodes,
+                  onChanged: _onCodeChanged,
+                  onKeyPressed: _onKeyPressed,
+                  hasError: _hasError,
+                  errorMessage: _errorMessage,
+                ),
+                verticalSpaceScreen(context, 0.05),
+                ConfirmationCodeBlocConsumer(
+                  getOtpCode: _getCompleteOtp,
+                  validateOtp: _validateOtp,
+                  email: widget.email,
+                ),
+              ],
+            ),
           ),
         ),
       ),

@@ -34,68 +34,69 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
     return GestureDetector(
       onTap: () => FocusScope.of(context).unfocus(),
       child: Scaffold(
-        resizeToAvoidBottomInset: false,
         body: SafeArea(
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Column(
-              children: [
-                GestureDetector(
-                  onTap: () => context.pop(),
-                  child: Container(
-                    alignment: Alignment.centerLeft,
-                    child: const Icon(Icons.arrow_back, size: 24),
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  GestureDetector(
+                    onTap: () => context.pop(),
+                    child: Container(
+                      alignment: Alignment.centerLeft,
+                      child: const Icon(Icons.arrow_back, size: 24),
+                    ),
                   ),
-                ),
 
-                verticalSpaceScreen(context, 0.07),
+                  verticalSpaceScreen(context, 0.07),
 
-                Image.asset(
-                  Assets.cisLogo,
-                  height: context.setBasedOnScreenHeight(0.1),
-                ),
-
-                const SizedBox(height: 8),
-
-                const Text(
-                  AppStrings.forgetPassword,
-                  style: AppTextStyles.bold24,
-                ),
-
-                verticalSpaceScreen(context, 0.05),
-
-                Form(
-                  key: _forgetPasswordFormKey,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      RoleIdentifier(
-                        selectedRole: selectedRole,
-                        onRoleChanged: (role) {
-                          setState(() {
-                            selectedRole = role;
-                          });
-                        },
-                      ),
-                      const SizedBox(height: 16),
-                      TextFieldRequiredHeader(AppStrings.emailAddress),
-                      const SizedBox(height: 8),
-                      CustomTextField(
-                        controller: _emailController,
-                        keyboardType: TextInputType.emailAddress,
-                        validator: AppValidators.emailValidator,
-                      ),
-                      verticalSpaceScreen(context, 0.05),
-
-                      ForgetPasswordBlocConsumer(
-                        emailController: _emailController,
-                        forgetPasswordFormKey: _forgetPasswordFormKey,
-                        selectedRole: selectedRole,
-                      ),
-                    ],
+                  Image.asset(
+                    Assets.cisLogo,
+                    height: context.setBasedOnScreenHeight(0.1),
                   ),
-                ),
-              ],
+
+                  const SizedBox(height: 8),
+
+                  const Text(
+                    AppStrings.forgetPassword,
+                    style: AppTextStyles.bold24,
+                  ),
+
+                  verticalSpaceScreen(context, 0.05),
+
+                  Form(
+                    key: _forgetPasswordFormKey,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        RoleIdentifier(
+                          selectedRole: selectedRole,
+                          onRoleChanged: (role) {
+                            setState(() {
+                              selectedRole = role;
+                            });
+                          },
+                        ),
+                        const SizedBox(height: 16),
+                        TextFieldRequiredHeader(AppStrings.emailAddress),
+                        const SizedBox(height: 8),
+                        CustomTextField(
+                          controller: _emailController,
+                          keyboardType: TextInputType.emailAddress,
+                          validator: AppValidators.emailValidator,
+                        ),
+                        verticalSpaceScreen(context, 0.05),
+
+                        ForgetPasswordBlocConsumer(
+                          emailController: _emailController,
+                          forgetPasswordFormKey: _forgetPasswordFormKey,
+                          selectedRole: selectedRole,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
         ),

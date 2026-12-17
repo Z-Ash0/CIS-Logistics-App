@@ -11,6 +11,8 @@ class FlushBarUtils {
       borderRadius: BorderRadius.circular(8),
       message: errorMessage,
       flushbarStyle: FlushbarStyle.FLOATING,
+      flushbarPosition: FlushbarPosition.TOP, // stays clear of the keyboard
+      dismissDirection: FlushbarDismissDirection.HORIZONTAL, // swipe away
       icon: const Icon(
         Icons.info_outline,
         size: 28.0,
@@ -28,6 +30,8 @@ class FlushBarUtils {
       margin: const EdgeInsets.all(8),
       borderRadius: BorderRadius.circular(8),
       flushbarStyle: FlushbarStyle.FLOATING,
+      flushbarPosition: FlushbarPosition.TOP, // stays clear of the keyboard
+      dismissDirection: FlushbarDismissDirection.HORIZONTAL, // swipe away
       message: successMsg,
       icon: const Icon(
         Icons.check_circle_outline,
@@ -46,6 +50,8 @@ class FlushBarUtils {
       margin: const EdgeInsets.all(8),
       borderRadius: BorderRadius.circular(8),
       flushbarStyle: FlushbarStyle.FLOATING,
+      flushbarPosition: FlushbarPosition.TOP, // stays clear of the keyboard
+      dismissDirection: FlushbarDismissDirection.HORIZONTAL, // swipe away
       message: msg,
       duration: const Duration(seconds: 3),
       leftBarIndicatorColor: AppColors.lightGreen,
@@ -63,6 +69,8 @@ class FlushBarUtils {
       margin: const EdgeInsets.all(8),
       borderRadius: BorderRadius.circular(8),
       flushbarStyle: FlushbarStyle.FLOATING,
+      flushbarPosition: FlushbarPosition.TOP, // stays clear of the keyboard
+      dismissDirection: FlushbarDismissDirection.HORIZONTAL, // swipe away
       icon: const Icon(
         Icons.check_circle_outline,
         size: 28.0,
