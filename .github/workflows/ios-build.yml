@@ -1,0 +1,45 @@
+name: iOS → encrypted unsigned IPA (for sideloading)
+on: workflow_dispatch
+
+jobs:
+  build:
+    name: Build unsigned iOS app and upload it encrypted
+    runs-on: macos-latest
+    steps:
+      - name: Download the repository code onto the build machine
+        uses: actions/checkout@v5
+
+      - name: Install Flutter 3.44.1 (same version as local machine, cached)
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.44.1
+          cache: true
+
+      - name: Recreate gitignored .env and api_constants.dart from secrets
+        env:
+          DOT_ENV: ${{ secrets.DOT_ENV }}
+          API_CONSTANTS_DART: ${{ secrets.API_CONSTANTS_DART }}
+        run: |
+          printf '%s\n' "$DOT_ENV" > .env
+          printf '%s\n' "$API_CONSTANTS_DART" > lib/core/newtorking/api_constants.dart
+
+      - name: Build unsigned release app (signed later on a PC with Sideloadly)
+        run: flutter build ios --release --no-codesign --dart-define-from-file=.env --obfuscate --split-debug-info=build/ios/symbols
+
+      # The repo is public and the app has the API secret compiled in, so only an encrypted copy leaves the runner.
+      - name: Package as .ipa and encrypt it with the IPA_PASSWORD secret
+        env:
+          IPA_PASSWORD: ${{ secrets.IPA_PASSWORD }}
+        run: |
+          mkdir Payload && cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qry cis-logistics.ipa Payload
+          "$(brew --prefix openssl@3)/bin/openssl" enc -aes-256-cbc -pbkdf2 -salt \
+            -in cis-logistics.ipa -out cis-logistics.ipa.enc -pass env:IPA_PASSWORD
+
+      - name: Upload the encrypted .ipa (GitHub deletes it after 1 day)
+        uses: actions/upload-artifact@v5
+        with:
+          name: cis-logistics-ipa-encrypted
+          path: cis-logistics.ipa.enc
+          retention-days: 1
