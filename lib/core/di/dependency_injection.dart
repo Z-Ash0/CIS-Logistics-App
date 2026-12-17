@@ -10,7 +10,6 @@ import 'package:cis_logistics_app/features/profile/presentation/manager/user_cub
 import 'package:cis_logistics_app/features/theme/data/theme_service.dart';
 import 'package:cis_logistics_app/features/theme/logic/theme_cubit.dart';
 import 'package:dio/dio.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:get_it/get_it.dart';
 
 final getIt = GetIt.I;
@@ -21,8 +20,10 @@ Future<void> setupDependencies() async {
   await getIt<StorageService>().init();
 
   //* ApiService
-  final baseUrl = dotenv.env['BASE_URL'];
-  if (baseUrl != null) {
+  // Compiled in from .env via `--dart-define-from-file=.env`.
+  const baseUrl = String.fromEnvironment('BASE_URL');
+  assert(baseUrl.isNotEmpty, 'Run with --dart-define-from-file=.env');
+  if (baseUrl.isNotEmpty) {
     getIt.registerLazySingleton<DioFactory>(() => DioFactory(baseUrl));
     getIt.registerLazySingleton<Dio>(() => getIt<DioFactory>().getDio());
     getIt.registerLazySingleton<ApiService>(

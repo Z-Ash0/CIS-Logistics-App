@@ -6,7 +6,8 @@
 			"type": "shell",
 			"command": "flutter",
 			"args": [
-				"run"
+				"run",
+				"--dart-define-from-file=.env"
 			],
 			"group": "build",
 			"isBackground": true,

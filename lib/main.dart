@@ -9,12 +9,10 @@ import 'package:cis_logistics_app/features/theme/presentation/theme_data_light.d
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  await dotenv.load(fileName: ".env");
   await setupDependencies();
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
