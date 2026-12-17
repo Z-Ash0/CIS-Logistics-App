@@ -134,7 +134,7 @@ class _ConfirmationCodeViewState extends State<ConfirmationCodeView> {
                 _buildBackButton(),
                 Padding(
                   padding: EdgeInsets.symmetric(
-                    vertical: context.screenHeight * 0.07,
+                    vertical: context.setBasedOnScreenHeight(0.07),
                   ),
                   child: ConfirmationCodeHeader(),
                 ),

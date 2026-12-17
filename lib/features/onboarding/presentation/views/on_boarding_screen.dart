@@ -16,31 +16,37 @@ class OnBoardingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 21),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            //* OnBoarding Image
-            SizedBox(
-              height: context.setBasedOnScreenHeight(0.45),
-              child: onBoardingImage(),
-            ),
+      body: LayoutBuilder(
+        // Fills the screen when it fits, scrolls when the window is short.
+        builder: (context, constraints) => SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(horizontal: 21),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(minHeight: constraints.maxHeight),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                //* OnBoarding Image
+                SizedBox(
+                  height: context.setBasedOnScreenHeight(0.45),
+                  child: onBoardingImage(),
+                ),
 
-            //* Text
-            Text(
-              AppStrings.appDescription,
-              style: AppTextStyles.medium20,
-              textAlign: TextAlign.center,
-            ),
+                //* Text
+                Text(
+                  AppStrings.appDescription,
+                  style: AppTextStyles.medium20,
+                  textAlign: TextAlign.center,
+                ),
 
-            //* Buttons Section
-            _buttonsSection(() {
-              getIt<StorageService>().setIsFirstTimeValue(false);
-              context.navigateAndRemoveUntil(Routes.signInScreen);
-            }),
-          ],
+                //* Buttons Section
+                _buttonsSection(() {
+                  getIt<StorageService>().setIsFirstTimeValue(false);
+                  context.navigateAndRemoveUntil(Routes.signInScreen);
+                }),
+              ],
+            ),
+          ),
         ),
       ),
     );

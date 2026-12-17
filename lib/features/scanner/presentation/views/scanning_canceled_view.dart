@@ -30,31 +30,35 @@ class _ScanningCanceledViewState extends State<ScanningCanceledView> {
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(16.0),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Image.asset(
-                Assets.modrekScanningCanceled,
-                height: context.setBasedOnScreenHeight(0.4),
+          child: Center(
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Image.asset(
+                    Assets.modrekScanningCanceled,
+                    height: context.setBasedOnScreenHeight(0.4),
+                  ),
+                  const SizedBox(height: 18),
+                  Text(
+                    AppStrings.alreadyCheckedIn,
+                    style: AppTextStyles.medium18,
+                    textAlign: TextAlign.center,
+                  ),
+                  Text(
+                    AppStrings.attendanceWasPreviouslyRecorded,
+                    style: AppTextStyles.regular16,
+                    textAlign: TextAlign.center,
+                  ),
+                  const SizedBox(height: 18),
+                  CustomButton(
+                    onPressed: () => context.pop(),
+                    text: AppStrings.scanAnother,
+                    style: AppTextStyles.medium18,
+                  ),
+                ],
               ),
-              const SizedBox(height: 18),
-              Text(
-                AppStrings.alreadyCheckedIn,
-                style: AppTextStyles.medium18,
-                textAlign: TextAlign.center,
-              ),
-              Text(
-                AppStrings.attendanceWasPreviouslyRecorded,
-                style: AppTextStyles.regular16,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 18),
-              CustomButton(
-                onPressed: () => context.pop(),
-                text: AppStrings.scanAnother,
-                style: AppTextStyles.medium18,
-              ),
-            ],
+            ),
           ),
         ),
       ),

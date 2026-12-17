@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 
 //* Screen
 extension ScreenSizes on BuildContext {
-  double get screenHeight => MediaQuery.of(this).size.height;
-  double get screenWidth => MediaQuery.of(this).size.width;
+  double get screenHeight => MediaQuery.sizeOf(this).height;
+  double get screenWidth => MediaQuery.sizeOf(this).width;
 
-  double setBasedOnScreenHeight(double value) => screenHeight * value;
+  // Clamped to a phone-like range so sizes don't collapse in short windows
+  // (landscape foldables, split screen) or balloon on tall tablets.
+  double setBasedOnScreenHeight(double value) =>
+      screenHeight.clamp(600.0, 900.0) * value;
 
   double setBasedOnScreenWidth(double value) => screenWidth * value;
 }

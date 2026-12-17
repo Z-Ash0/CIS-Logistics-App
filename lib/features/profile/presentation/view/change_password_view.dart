@@ -30,7 +30,6 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         elevation: 0,
         leading: IconButton(
@@ -45,7 +44,7 @@ class _ChangePasswordViewState extends State<ChangePasswordView> {
       ),
       body: SafeArea(
         maintainBottomViewPadding: false,
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: 16),
           child: Form(
             key: formKey,
